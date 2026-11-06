@@ -1,0 +1,3 @@
+[submodule "methods/mull/esp-idf"]
+	path = methods/mull/esp-idf
+	url = ssh://git@gitlab.espressif.cn:27227/espressif/esp-idf.git
