@@ -26,7 +26,10 @@ jobs:
         run: |
           cd $GITHUB_WORKSPACE/lwip
           cd test/fuzz
-          CC=afl-gcc-fast CCDEP=gcc make -j 4
+          # lwIP master now uses AFL++ persistent mode. Those macros inject
+          # nested externs that fail gcc's C90 -Werror flags, so build with
+          # the Makefile default compiler (afl-clang-fast).
+          CC=afl-clang-fast CCDEP=clang make -j 4
           timeout 10m afl-fuzz -i inputs -o out -- ./lwip_fuzz || \
           if [ $? -eq 124 ]; then  # timeout exit code
             if [ -n "$(find out/default/crashes -type f 2>/dev/null)" ]; then
